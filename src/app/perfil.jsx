@@ -1,26 +1,25 @@
-import { Alert, Text, View, Pressable } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Location from "expo-location";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
+import { Alert, Pressable, Image as RNImage, Text, View } from "react-native";
 import Svg, {
     ClipPath,
     Defs,
     Ellipse,
     G,
+    Image,
+    LinearGradient,
     Path,
     Rect,
-    Image as SvgImage,
-    Text as SvgText,
-    LinearGradient,
     Stop,
-    Image
+    Image as SvgImage,
+    Text as SvgText
 } from "react-native-svg";
-import { supabase } from "./../../lib/supabase";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import * as Location from "expo-location";
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
 import { BarraNavegacao } from "../components/barraNavegação";
 import { buscarConquistasUsuario } from "../services/conquistas";
-import { buscarReputacaoUsuario, buscarPosicaoRanking } from "../services/reputacao";
-import { Image as RNImage } from "react-native";
+import { buscarPosicaoRanking, buscarReputacaoUsuario } from "../services/reputacao";
+import { supabase } from "./../../lib/supabase";
 
 const IMAGENS_CONQUISTAS = {
     famoso: require("../assets/img/conquista-famoso.png"),
@@ -420,7 +419,7 @@ export default function Home() {
                                 <SvgText
                                     x={x + 47.5}
                                     y={1029}
-                                    fontSize={30}
+                                    fontSize={50}
                                     fill="#5A2A27"
                                     textAnchor="middle"
                                     alignmentBaseline="middle"
@@ -430,9 +429,9 @@ export default function Home() {
                             )}
 
                             <SvgText
-                                x={x + 47.5}
+                                x={x + 50}
                                 y={1085}
-                                fontSize={11}
+                                fontSize={27}
                                 fill="#5A2A27"
                                 textAnchor="middle"
                                 alignmentBaseline="middle"
