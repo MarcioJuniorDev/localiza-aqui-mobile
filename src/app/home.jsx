@@ -195,6 +195,7 @@ export default function Home() {
                         onCurtir={() => handleCurtir(item)}
                         onAdicionarCarrinho={adicionarCarrinho}
                         quantidadeCarrinho={quantidades[item.produto?.nome] ?? 0}
+                        mostrarProduto={!pesquisa}
                     />
                 )}
                 onEndReached={onEndReached}

@@ -1,5 +1,5 @@
-import { Image, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 export function HeaderFeed({
     pesquisa,
@@ -93,8 +93,8 @@ const styles = StyleSheet.create({
         borderColor: "#EAD9B0",
     },
     produto: {
-        fontSize: 20,
-        fontWeight: "800",
+        fontSize: 26,
+        fontWeight: "900",
         color: "#283618",
     },
 });
