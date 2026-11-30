@@ -125,7 +125,7 @@ export default function Home() {
 
     const adicionarCarrinho = useCallback(
         async (item) => {
-            console.log("🛒 clicou no carrinho:", item?.produto);
+            // console.log("🛒 clicou no carrinho:", item?.produto);
             if (!item) return;
 
             const nome = item.produto?.nome || pesquisa;
@@ -172,7 +172,7 @@ export default function Home() {
                     : [...carrinhoAtual, { id, nome, quantidade: 1, mercado: mercados }];
 
                 await AsyncStorage.setItem("carrinho", JSON.stringify(novoCarrinho));
-                console.log("🛒 carrinho salvo:", novoCarrinho);
+                // console.log("🛒 carrinho salvo:", novoCarrinho);
                 setQuantidades(paraMapa(novoCarrinho));
             } catch (e) {
                 console.error("🛒 erro ao adicionar:", e);

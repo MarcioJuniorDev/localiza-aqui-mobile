@@ -88,7 +88,7 @@ export default function Home() {
                     const usuario = JSON.parse(usuarioSalvo);
                     if (!ativo) return;
 
-                    console.log("idUsuario:", usuario?.idUsuario, typeof usuario?.idUsuario);
+                    // console.log("idUsuario:", usuario?.idUsuario, typeof usuario?.idUsuario);
 
                     setNome(usuario.nome ?? "");
                     setEmail(usuario.email ?? "");
@@ -133,11 +133,11 @@ export default function Home() {
                     setTotalRanking(ranking?.total ?? 0);
                     setCurtidasRanking(ranking?.curtidas ?? 0);
 
-                    console.log("ranking:", ranking);
+                    // console.log("ranking:", ranking);
 
-                    console.log("foto:", foto);
-                    console.log("reputacao:", reputacao);
-                    console.log("conquistas:", listaConquistas);
+                    // console.log("foto:", foto);
+                    // console.log("reputacao:", reputacao);
+                    // console.log("conquistas:", listaConquistas);
                 } catch (error) {
                     console.error("Erro ao carregar usuário/reputação:", error);
                 }
@@ -235,21 +235,6 @@ export default function Home() {
                     fill="#FEFAE0"
                     d="M0 1.718 699.998 0l3.736 1521.995-699.998 1.719z"
                 />
-
-                {/* campo de "Localização" */}
-                <G filter="url(#b)">
-                    <Rect
-                        width={410.27}
-                        height={43.79}
-                        x={150}
-                        y={1250}
-                        fill="#DDA15E"
-                        fillOpacity={0.9}
-                        stroke="#5A2A27"
-                        rx={7.5}
-                        shapeRendering="crispEdges"
-                    />
-                </G>
 
                 {/* gradiente de cor em cima */}
                 <Path fill="url(#a)" stroke="#000" d="M.5-1.5h699v244H.5z" />
@@ -397,7 +382,7 @@ export default function Home() {
                     const imagem = conquista?.desbloqueada
                         ? getImagemConquista(conquista.id)
                         : null;
-                    const x = 117 + i * 145;
+                    const x = 95 + i * 145;
                     const label = conquista?.nome ?? conquista?.id ?? "";
 
                     const abrirDetalhes = () => {
@@ -435,7 +420,7 @@ export default function Home() {
                                 <SvgText
                                     x={x + 47.5}
                                     y={1029}
-                                    fontSize={22}
+                                    fontSize={30}
                                     fill="#5A2A27"
                                     textAnchor="middle"
                                     alignmentBaseline="middle"
@@ -494,8 +479,8 @@ export default function Home() {
                     source={{ uri: fotoUrl }}
                     resizeMode="cover"
                     pointerEvents="none"
-                    onLoad={() => console.log("imagem carregou")}
-                    onError={(e) => console.log("erro imagem:", e.nativeEvent)}
+                    // onLoad={() => console.log("imagem carregou")}
+                    // onError={(e) => console.log("erro imagem:", e.nativeEvent)}
                     style={{
                         position: "absolute",
                         left: "4.55%",
@@ -506,13 +491,6 @@ export default function Home() {
                     }}
                 />
             )}
-
-            {/* localização */}
-            <Text style={{ position: 'absolute', top: '85%', left: '20%', right: '5%', fontSize: 16 }}>
-                {endereco}
-            </Text>
-
-            <Text style={{ position: 'absolute', top: '81.2%', left: '38%', fontSize: 20 }}>Localização</Text>
 
             {/* nome de usuário */}
             <Text style={{ position: 'absolute', top: '22%', left: '7%', fontSize: 20 }}>{nome}</Text>
@@ -536,7 +514,7 @@ export default function Home() {
                 style={{
                     position: 'absolute',
                     top: '17.3%',
-                    left: '91%',
+                    left: '91%',  
                     width: 30,
                     height: 30,
                 }}

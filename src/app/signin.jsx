@@ -98,7 +98,7 @@ export default function SignIn() {
   async function fnSalvarUsuarioLocalmente(usuario) {
     try {
       await AsyncStorage.setItem(CHAVE_USUARIO, JSON.stringify(usuario));
-      console.log('Usuário salvo com sucesso');
+      // console.log('Usuário salvo com sucesso');
     } catch (e) {
       console.error('Erro ao salvar usuário:', e);
     }
