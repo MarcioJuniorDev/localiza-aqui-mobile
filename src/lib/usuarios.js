@@ -10,7 +10,7 @@ const CHAVE_USUARIO = '@usuario';
 
 // NUNCA inclua "senha" aqui
 const COLUNAS_PERFIL =
-    '"idUsuario", nome, email, "CPF", foto_url, latitude, longitude, nivel, atualizado_em';
+    '"idUsuario", nome, email, foto_url, latitude, longitude, nivel, atualizado_em';
 
 // lê o que foi salvo no login
 export async function obterUsuarioLocal() {
