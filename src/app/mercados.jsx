@@ -1,9 +1,12 @@
 import * as Location from "expo-location";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Text, View } from "react-native";
 import Svg, { G, Image, Path, Rect, Text as SvgText } from "react-native-svg";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { BarraNavegacao } from "../components/barraNavegação";
+
+const CHAVE_AVISO_DISTANCIA = "@localiza_aqui:aviso_distancia_exibido";
 
 export default function Mercados() {
 
@@ -16,6 +19,10 @@ export default function Mercados() {
         extra: null,
         sonda: null,
     });
+
+    // true = já foi exibido (ou ainda não sabemos). Começa true para evitar
+    // que o alerta dispare antes da leitura do AsyncStorage terminar.
+    const [avisoJaExibido, setAvisoJaExibido] = useState(true);
 
     const mercados = {
         assai: {
@@ -34,6 +41,25 @@ export default function Mercados() {
             longitude: -46.72193793920557,
         },
     };
+
+    // Lê a flag do AsyncStorage ao montar
+    useEffect(() => {
+
+        async function carregarFlag() {
+
+            try {
+                const valor = await AsyncStorage.getItem(CHAVE_AVISO_DISTANCIA);
+                setAvisoJaExibido(valor === "true");
+            } catch (erro) {
+                console.log(erro);
+                setAvisoJaExibido(false);
+            }
+
+        }
+
+        carregarFlag();
+
+    }, []);
 
     useEffect(() => {
 
@@ -127,6 +153,37 @@ export default function Mercados() {
 
     }, [location]);
 
+    // Dispara o aviso na primeira vez em que as distâncias ficam prontas
+    useEffect(() => {
+
+        const todasProntas =
+            distancias.assai !== null &&
+            distancias.extra !== null &&
+            distancias.sonda !== null;
+
+        if (!todasProntas) return;
+        if (avisoJaExibido) return;
+
+        Alert.alert(
+            "Distância até os mercados",
+            "As distâncias exibidas abaixo são calculadas a partir da sua localização atual até cada mercado.",
+            [
+                {
+                    text: "Entendi",
+                    onPress: async () => {
+                        try {
+                            await AsyncStorage.setItem(CHAVE_AVISO_DISTANCIA, "true");
+                        } catch (erro) {
+                            console.log(erro);
+                        }
+                        setAvisoJaExibido(true);
+                    },
+                },
+            ]
+        );
+
+    }, [distancias, avisoJaExibido]);
+
     if (!location || !endereco) {
         return (
             <View
@@ -163,7 +220,6 @@ export default function Mercados() {
                     fill="#001427"
                     d="M244.727 469.484v28.125h13.312V503h-19.523v-33.516h6.211Zm23.648 21.118c0 5.14 1.992 7.711 5.977 7.711 3.984 0 5.976-2.571 5.976-7.711 0-5.016-1.992-7.524-5.976-7.524-3.985 0-5.977 2.508-5.977 7.524Zm-6.211.093c0-8.25 4.063-12.375 12.188-12.375s12.187 4.125 12.187 12.375c0 8.235-4.062 12.352-12.187 12.352-8.094 0-12.157-4.117-12.188-12.352Zm47.227 11.602a28.051 28.051 0 0 1-6.329.703c-8.75 0-13.125-4.258-13.125-12.773 0-7.891 4.375-11.836 13.125-11.836 2.188 0 4.297.234 6.329.703v4.922c-2.032-.469-3.985-.703-5.86-.703-4.922 0-7.383 2.304-7.383 6.914 0 5.234 2.461 7.851 7.383 7.851 1.875 0 3.828-.234 5.86-.703v4.922Zm2.929-6.961c0-4.891 3.563-7.336 10.688-7.336 1.672 0 3.344.156 5.015.469v-1.852c0-2.203-1.586-3.304-4.757-3.304-2.688 0-5.672.39-8.954 1.171v-4.921c3.282-.782 6.266-1.172 8.954-1.172 7.312 0 10.968 2.703 10.968 8.109V503h-3.609l-2.203-2.203c-2.141 1.469-4.5 2.203-7.078 2.203-6.016 0-9.024-2.555-9.024-7.664Zm15.703-2.648c-1.562-.313-3.234-.469-5.015-.469-2.985 0-4.477 1.015-4.477 3.047 0 2.187 1.25 3.281 3.75 3.281 2.063 0 3.977-.641 5.742-1.922v-3.937Zm18.305-23.204V503h-6.211v-33.516h6.211Zm12.094 0v4.922h-6.211v-4.922h6.211Zm0 8.907V503h-6.211v-24.609h6.211Zm5.765 0h18.985v4.922l-12.586 15h12.117V503h-18.984v-4.687l12.773-15h-12.305v-4.922Zm22.149 16.945c0-4.891 3.562-7.336 10.687-7.336 1.672 0 3.344.156 5.016.469v-1.852c0-2.203-1.586-3.304-4.758-3.304-2.687 0-5.672.39-8.953 1.171v-4.921c3.281-.782 6.266-1.172 8.953-1.172 7.313 0 10.969 2.703 10.969 8.109V503h-3.609l-2.204-2.203c-2.14 1.469-4.5 2.203-7.078 2.203-6.015 0-9.023-2.555-9.023-7.664Zm15.703-2.648c-1.562-.313-3.234-.469-5.016-.469-2.984 0-4.476 1.015-4.476 3.047 0 2.187 1.25 3.281 3.75 3.281 2.062 0 3.976-.641 5.742-1.922v-3.937Zm19.781 9.937c-5.984-1.234-8.976-5.367-8.976-12.398 0-7.891 4.375-11.836 13.125-11.836 2.187 0 4.297.234 6.328.703v4.922c-2.031-.469-3.985-.703-5.86-.703-4.921 0-7.382 2.304-7.382 6.914 0 5.234 2.461 7.851 7.382 7.851 1.875 0 3.829-.234 5.86-.703v4.922a28.042 28.042 0 0 1-6.328.703h-.563l-.961 1.805c3.344 0 5.016 1.265 5.016 3.797 0 2.859-2.117 4.289-6.352 4.289-1.687 0-3.375-.391-5.062-1.172v-3c1.687.781 3.375 1.172 5.062 1.172 1.688 0 2.532-.43 2.532-1.289 0-.688-.649-1.032-1.946-1.032h-4.289l2.414-4.945Zm13.407-7.289c0-4.891 3.562-7.336 10.687-7.336 1.672 0 3.344.156 5.016.469v-1.852c0-2.203-1.586-3.304-4.758-3.304-2.688 0-5.672.39-8.953 1.171v-4.921c3.281-.782 6.265-1.172 8.953-1.172 7.312 0 10.969 2.703 10.969 8.109V503h-3.61l-2.203-2.203c-2.141 1.469-4.5 2.203-7.078 2.203-6.016 0-9.023-2.555-9.023-7.664Zm15.703-2.648c-1.563-.313-3.235-.469-5.016-.469-2.984 0-4.477 1.015-4.477 3.047 0 2.187 1.25 3.281 3.75 3.281 2.063 0 3.977-.641 5.743-1.922v-3.937Zm-10.125-22.125c.937-.719 1.953-1.079 3.047-1.079.812 0 1.671.204 2.578.61.906.406 1.797.609 2.672.609 1.171 0 2.312-.359 3.421-1.078v4.922c-.937.719-1.953 1.078-3.046 1.078-.813 0-1.672-.203-2.579-.609-.906-.407-1.796-.61-2.671-.61-1.172 0-2.313.36-3.422 1.078v-4.921Zm27.257 20.039c0 5.14 1.993 7.711 5.977 7.711s5.977-2.571 5.977-7.711c0-5.016-1.993-7.524-5.977-7.524s-5.977 2.508-5.977 7.524Zm-6.21.093c0-8.25 4.062-12.375 12.187-12.375s12.188 4.125 12.188 12.375c0 8.235-4.063 12.352-12.188 12.352-8.094 0-12.156-4.117-12.187-12.352Z"
                 />
-
 
                 {/* figura: fundo  localização" */}
                 <Rect
