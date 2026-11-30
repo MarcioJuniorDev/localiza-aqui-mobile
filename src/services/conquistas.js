@@ -58,7 +58,7 @@ export async function buscarConquistasUsuario(usuarioId) {
     const conquistas = [
         {
             id: "primeiro_registro",
-            nome: "Primeiro registro",
+            nome: "Avanço",
             descricao: "Publique seu primeiro preço.",
             desbloqueada: registros.length >= 1,
         },

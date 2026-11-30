@@ -19,6 +19,7 @@ function RegistroFeedItemBase({
   onCurtir,
   onAdicionarCarrinho,
   quantidadeCarrinho = 0,
+  mostrarProduto = true,
 }) {
   const {
     preço,
@@ -44,6 +45,13 @@ function RegistroFeedItemBase({
         </Text>
         <Text style={styles.rank}>{usuario?.rank ?? "Rank indisponível"}</Text>
       </View>
+
+      {/* ✅ NOME DO PRODUTO */}
+      {mostrarProduto && produto?.nome ? (
+        <Text style={styles.produtoNome} numberOfLines={1}>
+          {produto.nome}
+        </Text>
+      ) : null}
 
       {/* mercado + data */}
       <View style={styles.linhaInfo}>
@@ -102,6 +110,7 @@ export const RegistroFeedItem = memo(
     prev.registro.likes === next.registro.likes &&
     prev.registro.usuario?.rank === next.registro.usuario?.rank &&
     prev.quantidadeCarrinho === next.quantidadeCarrinho &&
+    prev.mostrarProduto === next.mostrarProduto &&
     prev.onCurtir === next.onCurtir &&
     prev.onAdicionarCarrinho === next.onAdicionarCarrinho
 );
@@ -119,7 +128,22 @@ const styles = StyleSheet.create({
   header: { flexDirection: "row", alignItems: "center", gap: 8 },
   avatar: { width: 32, height: 32, borderRadius: 16 },
   autor: { fontSize: 13, fontWeight: "700", color: "#283618", flex: 1 },
-  rank: { fontSize: 12, fontWeight: "700", color: "#FEFAE0", backgroundColor: "#606C38", borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4 },
+  rank: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: "#FEFAE0",
+    backgroundColor: "#606C38",
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  produtoNome: {
+    fontSize: 22,        // 👈 AUMENTADO (antes 15)
+    fontWeight: "800",   // 👈 reforçado
+    color: "#283618",
+    marginTop: 10,
+    marginBottom: 2,
+  },
   linhaInfo: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -149,7 +173,7 @@ const styles = StyleSheet.create({
   likeIcon: { width: 28, height: 28 },
   likeCount: { fontSize: 16, fontWeight: "700", color: "#5A2A27" },
   cartBtn: { padding: 2 },
-  cartIcon: { width: 30, height: 30, right: '40%' },
+  cartIcon: { width: 30, height: 30, right: "40%" },
   cartBadge: {
     position: "absolute",
     top: -4,

@@ -85,7 +85,7 @@ export default function SignIn() {
       const { senha: _, ...usuarioSemSenha } = usuario;
       await fnSalvarUsuarioLocalmente(usuarioSemSenha);
 
-      router.replace("/home");
+      router.replace("/pesquisa");
     } catch (err) {
       console.error("Erro no login:", err);
       Alert.alert("Erro", "Não foi possível fazer login. Tente novamente.");

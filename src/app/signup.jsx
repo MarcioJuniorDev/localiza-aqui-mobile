@@ -20,7 +20,7 @@ import { File } from 'expo-file-system';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { decode as base64ToArrayBuffer } from 'base64-arraybuffer';
 
-export default function Home() {
+export default function SignUp() {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -100,7 +100,7 @@ export default function Home() {
         );
       }
       else {
-        router.push("/home");
+        router.push("/pesquisa");
       }
     }
   }
@@ -207,7 +207,7 @@ export default function Home() {
       await AsyncStorage.setItem("@idUsuario", String(usuario.idUsuario));
 
       await fnSalvarUsuarioLocalmente(usuario)
-      router.push("/home");
+      router.push("/pesquisa");
     } catch (err) {
       Alert.alert("Erro", err.message);
     }
