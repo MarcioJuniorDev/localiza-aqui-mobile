@@ -442,9 +442,10 @@ export default function EditarPerfil() {
                     // equivalente a: height
                     height: 44.792,
                     backgroundColor: "transparent",
-                    fontSize: 13,
+                    fontSize: 17,
+                    color: '#fff'
                 }}
-                value={nome} onChangeText={setNome} placeholder="Nome"
+                value={nome} onChangeText={setNome} placeholder="Nome" placeholderTextColor='#fff'
             />
 
             {/* senha */}
@@ -456,7 +457,8 @@ export default function EditarPerfil() {
                     width: 411.266,
                     height: 44.792,
                     backgroundColor: "transparent",
-                    fontSize: 13,
+                    fontSize: 17,
+                    color: '#fff'
                 }}
                 value={senha}
                 onChangeText={setSenha}
@@ -467,6 +469,7 @@ export default function EditarPerfil() {
                     if (senha === "") setSenha(SENHA_MASCARADA);
                 }}
                 placeholder="Senha"
+                placeholderTextColor='#fff'
                 secureTextEntry={senha === SENHA_MASCARADA ? true : !mostrarSenha}
             />
 
@@ -480,7 +483,7 @@ export default function EditarPerfil() {
                     style={{
                         position: "absolute",
                         left: '70%',
-                        top: '49%',
+                        top: '44%',
                     }}
                 />
             )}
@@ -497,9 +500,10 @@ export default function EditarPerfil() {
                     // equivalente a: height
                     height: 44.792,
                     backgroundColor: "transparent",
-                    fontSize: 13,
+                    fontSize: 17,
+                    color: '#fff'
                 }}
-                value={email} onChangeText={setEmail} placeholder="Email"
+                value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor='#fff'
             />
 
             {/* "apertável" para escolher imagem */}
