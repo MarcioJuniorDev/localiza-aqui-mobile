@@ -333,13 +333,13 @@ export default function Favoritos() {
             {
                 carrinho.map((item, index) => (
                     <View key={index} style={{ position: 'absolute', top: 300 + 50 * index, left: 100 }}>
-                        <Text>{item.nome}</Text>
-                        <Text>Quantidade: {item.quantidade}</Text>
+                        <Text style={{ fontSize: 17, color: '#fff' }}>{item.nome}</Text>
+                        <Text style={{ fontSize: 17, color: '#fff' }}>Quantidade: {item.quantidade}</Text>
                         <Pressable onPress={() => removerProduto(item.nome)} style={{
                             left: 180,
                             top: -25
                         }}>
-                            <Text>X</Text>
+                            <Text style={{ fontSize: 17, color: '#fff' }}>X</Text>
                         </Pressable>
                     </View>
                 ))
