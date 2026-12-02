@@ -432,7 +432,7 @@ export default function Home() {
                                 x={x + 50}
                                 y={1085}
                                 fontSize={27}
-                                fill="#5A2A27"
+                                fill="#fff"
                                 textAnchor="middle"
                                 alignmentBaseline="middle"
                                 fontWeight="bold"
