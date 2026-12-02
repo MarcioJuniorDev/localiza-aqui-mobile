@@ -1,9 +1,8 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Location from "expo-location";
-import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Text, View } from "react-native";
-import Svg, { G, Image, Path, Rect, Text as SvgText } from "react-native-svg";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import Svg, { Image, Path, Rect, Text as SvgText } from "react-native-svg";
 import { BarraNavegacao } from "../components/barraNavegação";
 
 const CHAVE_AVISO_DISTANCIA = "@localiza_aqui:aviso_distancia_exibido";
@@ -351,28 +350,28 @@ export default function Mercados() {
                     x={350}
                     y={560}
                     fontSize={22}
-                    fill="#001427"
+                    fill="#fff"
                     textAnchor="middle"
                 >
                     {endereco.street + ", " + endereco.streetNumber + ", " + endereco.district}
                 </SvgText>
 
                 {/* distancia Assai — centro do Rect y=687 + altura/2 ≈ 709 */}
-                <SvgText x={210} y={720} fontSize={30} fill="#001427" textAnchor="middle">
+                <SvgText x={210} y={720} fontSize={30} fill="#fff" textAnchor="middle">
                     {distancias.assai !== null
                         ? `${(distancias.assai / 1000).toFixed(2)} km`
                         : "Calculando..."}
                 </SvgText>
 
                 {/* distancia Extra — Rect y=796 + 22 ≈ 818 */}
-                <SvgText x={210} y={828} fontSize={30} fill="#001427" textAnchor="middle">
+                <SvgText x={210} y={828} fontSize={30} fill="#fff" textAnchor="middle">
                     {distancias.extra !== null
                         ? `${(distancias.extra / 1000).toFixed(2)} km`
                         : "Calculando..."}
                 </SvgText>
 
                 {/* distancia Sonda — Rect y=906 + 22 ≈ 928 */}
-                <SvgText x={210} y={940} fontSize={30} fill="#001427" textAnchor="middle">
+                <SvgText x={210} y={940} fontSize={30} fill="#fff" textAnchor="middle">
                     {distancias.sonda !== null
                         ? `${(distancias.sonda / 1000).toFixed(2)} km`
                         : "Calculando..."}
