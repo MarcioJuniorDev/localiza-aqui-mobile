@@ -184,6 +184,7 @@ export default function Pesquisa() {
                     height: 45,
                     backgroundColor: "transparent",
                     fontSize: 17,
+                    color: '#fff'
                 }}
                 value={pesquisa}
                 onChangeText={(texto) => {
