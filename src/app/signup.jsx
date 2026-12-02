@@ -572,6 +572,7 @@ export default function SignUp() {
           // equivalente a: x-50 (para o placeholder ficar à esqueda)
           left: '23%',
           // equivalente a: y
+          
           top: '40%',
           // equivalente a: width
           width: 411.266,

@@ -151,8 +151,8 @@ fetch(
                 onPress={() => router.back()}
                 style={{
                     position: "absolute",
-                    top: 50,
-                    left: 20,
+                    top: '5%',
+                    left: '5%',
                     zIndex: 999,
                     backgroundColor: "white",
                     paddingHorizontal: 15,

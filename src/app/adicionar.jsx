@@ -16,20 +16,20 @@ export default function Adicionar() {
     const [produtos, setProdutos] = useState([]);
 
     async function buscarUsuarioLogadoId() {
-    const usuarioSalvo = await AsyncStorage.getItem("@usuario");
+        const usuarioSalvo = await AsyncStorage.getItem("@usuario");
 
-    if (!usuarioSalvo) {
-        throw new Error("Você precisa estar conectado.");
+        if (!usuarioSalvo) {
+            throw new Error("Você precisa estar conectado.");
+        }
+
+        const usuario = JSON.parse(usuarioSalvo);
+
+        if (usuario?.idUsuario == null) {
+            throw new Error("Não foi possível identificar o usuário.");
+        }
+
+        return usuario.idUsuario;
     }
-
-    const usuario = JSON.parse(usuarioSalvo);
-
-    if (usuario?.idUsuario == null) {
-        throw new Error("Não foi possível identificar o usuário.");
-    }
-
-    return usuario.idUsuario;
-}
 
     // Busca produtos a partir do que o usuário digita
     async function buscarProdutos(texto) {
@@ -327,14 +327,16 @@ export default function Adicionar() {
             {/* nome do produto */}
             <TextInput
                 placeholder="Nome do produto"
+                placeholderTextColor='#fff'
                 style={{
                     position: 'absolute',
-                    left: 90,
-                    top: 340,
+                    left: '22%',
+                    top: '35.5%',
                     width: 411.266,
                     height: 44.792,
                     backgroundColor: 'transparent',
-                    fontSize: 13,
+                    fontSize: 17,
+                    color: '#fff'
                 }}
                 value={produto}
                 onChangeText={(texto) => {
@@ -358,7 +360,7 @@ export default function Adicionar() {
                     }}
                     style={{
                         position: "absolute",
-                        left: 90,
+                        left: '22%',
                         top: 390 + (index * 35),
                         width: 411.266,
                         height: 35,
@@ -376,16 +378,18 @@ export default function Adicionar() {
             <TextInput
                 style={{
                     position: 'absolute',
-                    left: 90,
-                    top: 407,
+                    left: '22%',
+                    top: '42.5%',
                     width: 411.266,
                     height: 44.792,
                     backgroundColor: 'transparent',
-                    fontSize: 13,
+                    fontSize: 17,
+                    color: '#fff'
                 }}
                 value={preco}
                 onChangeText={(texto) => setPreco(texto.replace(/[^0-9,.]/g, ''))}
                 placeholder="Preço do produto"
+                placeholderTextColor='#fff'
                 keyboardType="decimal-pad"
             />
 
@@ -393,10 +397,11 @@ export default function Adicionar() {
             <Picker
                 style={{
                     position: 'absolute',
-                    left: 90,
-                    top: 477,
+                    left: '22%',
+                    top: '49.8%',
                     width: 110,
                     height: 50,
+                    color: '#fff',
                 }}
                 selectedValue={mercado}
                 onValueChange={(itemValue) => setMercado(itemValue)}

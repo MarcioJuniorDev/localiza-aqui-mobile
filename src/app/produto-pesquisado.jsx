@@ -453,8 +453,8 @@ export default function Produto_pesquisado() {
                             left: 110 * escala,
                             width: 520 * escala,
                             height: 45 * escala,
-                            fontSize: 22 * escala,
-                            color: "#000",
+                            fontSize: 17,
+                            color: "#fff",
                             padding: 0,
                         }}
                     />
