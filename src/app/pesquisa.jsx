@@ -178,12 +178,12 @@ export default function Pesquisa() {
             <TextInput
                 style={{
                     position: "absolute",
-                    left: 65,
-                    top: 237,
+                    left: '15%',
+                    top: '24.7%',
                     width: 603,
                     height: 45,
                     backgroundColor: "transparent",
-                    fontSize: 13,
+                    fontSize: 17,
                 }}
                 value={pesquisa}
                 onChangeText={(texto) => {
@@ -199,6 +199,7 @@ export default function Pesquisa() {
                 returnKeyType="search"
                 submitBehavior="blurAndSubmit"
                 placeholder="Pesquisar produto"
+                placeholderTextColor='#fff'
                 onSubmitEditing={async () => {
                     if (!pesquisa || pesquisa.trim() === "") return;
 
